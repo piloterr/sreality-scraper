@@ -14,7 +14,7 @@ public class PropertyExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916");
+        String query = "query=" + enc("https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/sreality/property?" + query))

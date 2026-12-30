@@ -14,7 +14,7 @@ public class SearchExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("byt");
+        String query = "query=" + enc("Brno");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/sreality/search?" + query))

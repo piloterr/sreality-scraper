@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php property.php
 
 $params = http_build_query([
-    'query' => 'https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916',
+    'query' => 'https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/sreality/property?' . $params);

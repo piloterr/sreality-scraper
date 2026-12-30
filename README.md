@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Sreality Scraper API by Piloterr – scrape Sreality data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sreality-scraper"><img src="images/banner.png" alt="Sreality Scraper API by Piloterr – scrape Sreality data as JSON" width="100%"></a>
 </p>
 
 # Sreality Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=sreality-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Sreality Scraper API** lets you extract public data from Sreality as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Sreality Property API** — Read one Sreality property, including its price, location, area, description, and seller.
-- **Sreality Search API** — List Sreality properties for a keyword or a search URL, with price, location, layout, and area.
+- **Sreality Property API** — Read one Sreality listing from its URL: price, area, location, coordinates, building details, description, photos, features and agency.
+- **Sreality Search API** — List Czech properties on Sreality from a keyword or search URL: price, location, layout, area and pagination.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Sreality Property API](#sreality-property-api) | `/v2/sreality/property` | 100 | Read one Sreality property, including its price, location, area, description, and seller. |
-| [Sreality Search API](#sreality-search-api) | `/v2/sreality/search` | 100 | List Sreality properties for a keyword or a search URL, with price, location, layout, and area. |
+| [Sreality Property API](#sreality-property-api) | `/v2/sreality/property` | 100 | Read one Sreality listing from its URL |
+| [Sreality Search API](#sreality-search-api) | `/v2/sreality/search` | 100 | List Czech properties on Sreality from a keyword or search URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=sreality-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Sreality Property API
 
-Read one Sreality property, including its price, location, area, description, and seller.
+Read one Sreality listing from its URL: price, area, location, coordinates, building details, description, photos, features and agency.
 
 `GET | POST https://api.piloterr.com/v2/sreality/property` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Sreality property, including its price, location, area, description, an
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Property URL under /detail/. |
+| `query` | string | ✅ | URL or path of a Sreality listing under /detail/. A search URL is rejected. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/sreality/property",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916",
+        "query": "https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556",
     },
     timeout=120,
 )
@@ -109,12 +109,12 @@ type SrealityProperty = {
   updated_at?: string;
   agency_name?: string;
   description?: string;
-  seller_name?: string;
+  building_type?: string;
   [key: string]: unknown;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916",
+  "query": "https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/sreality/property?${params}`, {
@@ -135,7 +135,7 @@ POST https://api.piloterr.com/v2/sreality/property
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916"}
+{"query": "https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556"}
 ```
 </details>
 
@@ -145,43 +145,43 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "85155916",
-  "url": "https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916",
-  "area": 32,
-  "name": "Prodej bytu 1+kk 32 m²",
-  "floor": 12,
-  "image": "https://d18-a.sdn.cz/d_18/c_img_qI_B/kPWfy1wi0LCohZ6K3DImuvBW/929d.jpeg",
-  "price": 1549000,
-  "views": 1558,
-  "floors": 14,
+  "id": "1814036556",
+  "url": "https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556",
+  "area": 53,
+  "name": "Prodej bytu 2+1 53 m²",
+  "floor": 1,
+  "image": "https://d18-a.sdn.cz/d_18/c_img_qH_D/nPx0D3Tir8CJY3HBTNHIfTnbj/a367.jpeg",
+  "price": 7700000,
+  "views": 7953,
+  "floors": 5,
   "images": [
-    "https://d18-a.sdn.cz/d_18/c_img_qI_B/kPWfy1wi0LCohZ6K3DImuvBW/929d.jpeg",
-    "https://d18-a.sdn.cz/d_18/c_img_qI_B/nZuUdRfNJBQMqjKocImuvCC/5899.jpeg"
+    "https://d18-a.sdn.cz/d_18/c_img_qH_D/nPx0D3Tir8CJY3HBTNHIfTnbj/a367.jpeg",
+    "https://d18-a.sdn.cz/d_18/c_img_qH_D/nPx0D3Tir8BdE7tBNQ4IfTno8/1dd5.jpeg"
   ],
-  "layout": "1+kk",
+  "layout": "2+1",
   "category": "Byty",
-  "latitude": 49.8562486608442,
-  "location": "tř. 17. listopadu, Karviná",
-  "condition": "Velmi dobrý",
-  "longitude": 18.5382685974072,
-  "ownership": "Družstevní",
-  "posted_at": "2026-12-04",
-  "reference": "962875",
+  "latitude": 50.1031803263566,
+  "location": "Heydukova, Praha - Libeň",
+  "condition": "Dobrý",
+  "longitude": 14.4755722217744,
+  "ownership": "Osobní",
+  "posted_at": "2026-11-02",
+  "reference": "0345-NP00079",
   "attributes": [
     {
-      "name": "Výtah",
-      "value": "Ano"
+      "name": "Vybavení",
+      "value": "Částečně"
     },
     {
-      "name": "Vybavení",
-      "value": "Ne"
+      "name": "Sklep",
+      "value": "Ano"
     }
   ],
   "offer_type": "Prodej",
-  "updated_at": "2026-12-18",
-  "agency_name": "M&M Reality",
-  "description": "Hledáte útulné bydlení nebo byt k investici? Pojďme se spolu na něj podívat. Nabízím k prodeji dr. byt o dispozici 1+kk o výměře 32m2, na…",
-  "seller_name": "example"
+  "updated_at": "2026-12-28",
+  "agency_name": "REMAX Reliable",
+  "description": "Hledáte výjimečnou nemovitost v Praze, která v sobě dokonale spojuje komfortní bydlení, kreativní tvůrčí prostor a stabilní investiční po…",
+  "building_type": "Cihlová"
 }
 ```
 
@@ -189,35 +189,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `area` | integer |  |
-| `name` | string |  |
-| `floor` | integer |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `views` | integer |  |
-| `floors` | integer |  |
-| `images` | string[] |  |
-| `layout` | string |  |
-| `category` | string |  |
-| `latitude` | number |  |
-| `location` | string |  |
-| `condition` | string |  |
-| `longitude` | number |  |
-| `ownership` | string |  |
-| `posted_at` | string |  |
-| `reference` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Sreality identifier of the listing. |
+| `url` | string | URL of the listing. |
+| `area` | integer | Usable area in square metres. |
+| `name` | string | Title of the listing, in Czech. |
+| `floor` | integer | Floor of the property. |
+| `image` | string | URL of the first photo. |
+| `price` | integer | Asking price or rent. |
+| `views` | integer | View count shown by the site. |
+| `floors` | integer | Number of floors of the building. |
+| `images` | string[] | URLs of the photos. |
+| `layout` | string | Czech layout code or property subtype, such as 2+kk. |
+| `category` | string | Main category, such as Byty (flats). |
+| `latitude` | number | Latitude. |
+| `location` | string | Street, city and district. |
+| `condition` | string | Condition of the building. |
+| `longitude` | number | Longitude. |
+| `ownership` | string | Type of ownership. |
+| `posted_at` | string | Publication date, YYYY-MM-DD. |
+| `reference` | string | Advertiser reference code. |
+| `attributes[]` | object[] | Features such as lift, cellar, water or transport, as name and value pairs in Czech. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `offer_type` | string |  |
-| `updated_at` | string |  |
-| `agency_name` | string |  |
+| `offer_type` | string | Offer type, such as Prodej (sale). |
+| `updated_at` | string | Last update date, YYYY-MM-DD. |
+| `agency_name` | string | Real estate agency, when one is shown. |
 
 ## Sreality Search API
 
-List Sreality properties for a keyword or a search URL, with price, location, layout, and area.
+List Czech properties on Sreality from a keyword or search URL: price, location, layout, area and pagination.
 
 `GET | POST https://api.piloterr.com/v2/sreality/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -225,7 +225,7 @@ List Sreality properties for a keyword or a search URL, with price, location, la
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an Sreality search URL. |
+| `query` | string | ✅ | Keyword, or a sreality.cz search URL (its strana parameter selects the page). Property URLs are refused. |
 
 ### Python example
 
@@ -238,7 +238,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/sreality/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "byt",
+        "query": "Brno",
     },
     timeout=120,
 )
@@ -276,7 +276,7 @@ type SrealitySearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "byt",
+  "query": "Brno",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/sreality/search?${params}`, {
@@ -297,7 +297,7 @@ POST https://api.piloterr.com/v2/sreality/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "byt"}
+{"query": "Brno"}
 ```
 </details>
 
@@ -309,26 +309,40 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "85155916",
-      "url": "https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916",
-      "area": 32,
-      "name": "Prodej bytu 1+kk 32 m²",
-      "image": "https://d18-a.sdn.cz/d_18/c_img_qI_B/kPWfy1wi0LCohZ6K3DImuvBW/929d.jpeg",
-      "price": 1549000,
+      "id": "3426734156",
+      "url": "https://www.sreality.cz/detail/prodej/byt/1+kk/praha-zizkov-hartigova/3426734156",
+      "area": 23,
+      "name": "Prodej bytu 1+kk 23 m²",
+      "image": "https://d18-a.sdn.cz/d_18/c_img_qE_B/kPVqmweP7JB25pTCgGHcu38W/b169.jpeg",
+      "price": 4770000,
       "layout": "1+kk",
       "category": "Byty",
-      "location": "tř. 17. listopadu, Karviná",
+      "location": "Hartigova, Praha - Žižkov",
       "offer_type": "Prodej",
-      "price_display": "1 549 000 Kč",
-      "price_per_sqm": 48406
+      "price_display": "4 770 000 Kč",
+      "price_per_sqm": 207391
+    },
+    {
+      "id": "786169932",
+      "url": "https://www.sreality.cz/detail/prodej/byt/4+kk/praha-jinonice-radlicka/786169932",
+      "area": 101,
+      "name": "Prodej bytu 4+kk 101 m²",
+      "image": "https://d18-a.sdn.cz/d_18/c_img_qH_C/kb4JgeTdk3whECGBEIX80KX/4578.jpeg",
+      "price": 18965000,
+      "layout": "4+kk",
+      "category": "Byty",
+      "location": "Radlická, Praha - Jinonice",
+      "offer_type": "Prodej",
+      "price_display": "18 965 000 Kč",
+      "price_per_sqm": 187772
     }
   ],
   "pagination": {
-    "next": "https://www.sreality.cz/hledani/prodej/byty?strana=2",
+    "next": "https://www.sreality.cz/cs/hledani/prodej/byty/praha?strana=2",
     "page": 1,
-    "per_page": 22,
-    "total_pages": 1022,
-    "total_results": 22469
+    "per_page": 21,
+    "total_pages": 266,
+    "total_results": 5851
   }
 }
 ```
@@ -337,7 +351,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings: id, name, url, price, price_display, price_per_sqm, area, location, layout, category, offer_type and image. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].area` | integer |  |
@@ -350,7 +364,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].offer_type` | string |  |
 | `results[].price_display` | string |  |
 | `results[].price_per_sqm` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (listings on this page), total_results, total_pages and next. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -384,7 +398,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Sreality plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Sreality plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=sreality-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -400,7 +414,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/sreality/property` **100**, `/v2/sreality/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/sreality/property` **100**, `/v2/sreality/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=sreality-scraper) for plans.
 
 ### What data does the Sreality API return?
 
@@ -428,31 +442,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=sreality-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=sreality-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sreality-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sreality-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Sreality is a trademark of its respective owner. This repository is not affiliated with or endorsed by Sreality. Examples are released under the MIT license.</sub>

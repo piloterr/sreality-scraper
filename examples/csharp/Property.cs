@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916");
+    "query=" + Uri.EscapeDataString("https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/sreality/property?" + query);
 var body = await response.Content.ReadAsStringAsync();

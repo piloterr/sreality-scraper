@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.sreality.cz/detail/prodej/byt/1+kk/karvina-karvina-tr-17-listopadu/85155916")
+	params.Set("query", "https://www.sreality.cz/detail/prodej/byt/2+1/praha-liben-heydukova/1814036556")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/sreality/property?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
